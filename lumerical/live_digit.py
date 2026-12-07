@@ -63,17 +63,42 @@ def load_assets(seed: int = 20261109):
     return model, pca
 
 
-def _resize_nearest(image: np.ndarray, height: int, width: int) -> np.ndarray:
-    rows = np.linspace(0, image.shape[0] - 1, height).round().astype(int)
-    cols = np.linspace(0, image.shape[1] - 1, width).round().astype(int)
-    return image[rows[:, None], cols[None, :]]
+def _resize_area(image: np.ndarray, height: int, width: int) -> np.ndarray:
+    """Average source-pixel coverage, preserving thin strokes when shrinking."""
+    def coverage(source, target):
+        edges = np.linspace(0.0, source, target + 1)
+        pixels = np.arange(source, dtype=float)
+        weights = np.maximum(0.0, np.minimum(edges[1:, None], pixels + 1)
+                             - np.maximum(edges[:-1, None], pixels))
+        return weights / (source / target)
+
+    return coverage(image.shape[0], height) @ image @ coverage(image.shape[1], width).T
+
+
+def _center_ink(image: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Translate ink toward MNIST's (14, 14) centroid without wrap or clipping."""
+    rows, cols = np.indices(image.shape)
+    mass = float(image.sum())
+    cy = float((image * rows).sum() / mass)
+    cx = float((image * cols).sum() / mass)
+    yy, xx = np.nonzero(image > 0)
+    dy = int(np.clip(np.rint(14.0 - cy), -yy.min(), 27 - yy.max()))
+    dx = int(np.clip(np.rint(14.0 - cx), -xx.min(), 27 - xx.max()))
+    output = np.zeros_like(image)
+    source_y = slice(max(0, -dy), min(28, 28 - dy))
+    source_x = slice(max(0, -dx), min(28, 28 - dx))
+    output[max(0, dy):min(28, 28 + dy), max(0, dx):min(28, 28 + dx)] = image[source_y, source_x]
+    return output, {"centroid_before_xy": [cx, cy], "centroid_shift_xy": [dx, dy],
+                    "centroid_after_xy": [cx + dx, cy + dy]}
 
 
 def preprocess_canvas(pixels, width: int, height: int) -> tuple[np.ndarray, dict]:
-    """Turn a canvas grayscale array into a centered 28x28 uint8 digit."""
+    """Normalize a white-background canvas using area sampling and ink centroid."""
     array = np.asarray(pixels, dtype=float)
     if array.size != int(width) * int(height):
         raise ValueError(f"pixel count {array.size} does not match {width}x{height}")
+    if not np.all(np.isfinite(array)):
+        raise ValueError("canvas pixels must be finite")
     gray = np.clip(array.reshape(int(height), int(width)), 0.0, 255.0)
     ink = 1.0 - gray / 255.0
     ink[ink < 0.04] = 0.0
@@ -85,19 +110,19 @@ def preprocess_canvas(pixels, width: int, height: int) -> tuple[np.ndarray, dict
     y0, y1 = int(ys.min()), int(ys.max()) + 1
     x0, x1 = int(xs.min()), int(xs.max()) + 1
     crop = ink[y0:y1, x0:x1]
-    if crop.shape[0] < 3 or crop.shape[1] < 3:
-        raise ValueError("stroke is too small to recognize")
     scale = 20.0 / max(crop.shape)
     new_h = max(1, int(round(crop.shape[0] * scale)))
     new_w = max(1, int(round(crop.shape[1] * scale)))
-    resized = _resize_nearest(crop, new_h, new_w)
+    resized = _resize_area(crop, new_h, new_w)
     out = np.zeros((28, 28), dtype=np.float64)
     top = (28 - new_h) // 2
     left = (28 - new_w) // 2
     out[top:top + new_h, left:left + new_w] = resized
-    image = np.clip(out * 255.0, 0, 255).astype(np.uint8)
+    out, centering = _center_ink(out)
+    image = np.rint(np.clip(out * 255.0, 0, 255)).astype(np.uint8)
     return image, {"source_width": int(width), "source_height": int(height),
-                   "bbox": [x0, y0, x1, y1], "ink_sum": float(ink.sum())}
+                   "bbox": [x0, y0, x1, y1], "ink_sum": float(ink.sum()),
+                   "algorithm": "area_resize_ink_centroid_v2", **centering}
 
 
 def _softmax(logits):

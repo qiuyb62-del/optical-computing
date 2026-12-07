@@ -15,7 +15,9 @@ python demo_tensor.py
 python lumerical/live_digit_ui.py --default-mode cached --out work/presentation-sessions
 ```
 
-演示脚本和讲解顺序见 [pre 展示指南](docs/presentation-guide.md)。缓存模式使用已保存的 Lumerical H；历史回放展示已保存的真实求解记录，两者都不是本次启动求解器。在有许可证的 Windows 电脑上可切换 live，两次历史单张耗时约 97–124 秒。此次离线预检 6 项通过，Python 测试 **225 passed, 4 skipped**；跳过项需要 PyTorch，本次未重新运行 Windows 原生求解器。
+演示脚本和讲解顺序见 [pre 展示指南](docs/presentation-guide.md)。缓存模式使用已保存的 Lumerical H；历史回放展示已保存的真实求解记录，两者都不是本次启动求解器。在有许可证的 Windows 电脑上可切换 live，两次历史单张耗时约 97–124 秒。此次离线预检 6 项通过，Python 测试 **231 passed, 4 skipped**；跳过项需要 PyTorch，本次未重新运行 Windows 原生求解器。
+
+**画板识别修正（2026-12-07）：** 官方 MNIST 的 91.99% 已从完整测试集重新核验；旧画板预处理的外框居中会破坏输入对齐，现已改为面积平均缩放与墨迹重心居中。官方图片经过画板流程的固定对照由 64.72% 恢复到 91.98%；这不是新手写准确率。查看[诊断与复现](progress/08_live_digit/preprocessing_audit_20261207/README.md)。
 
 ## AI 验证结果
 
@@ -173,7 +175,7 @@ W 可以是非酉、零或不满秩方阵。`compile_svd` 内部把 W 分成 UΣ
 | verify_week04.py | 配对扫描、理想回归、被动性检查及 JSON/CSV/SVG 结果 |
 | demo_week03.py | 4×4 复数示例；`--size 2 --real` 切换为 2×2 实数 |
 | verify_week03.py | 验证 2、4、8 通道一般方阵并生成报告 |
-| tests/ | 225 项通过、4 项跳过（2026-12-07，无 PyTorch）：数值、数据划分、训练集预处理、权重方向、光路复用、批量传播、离线模型重放、Lumerical 映射、严格被动性、步长/相位链、FDE 实部相位、EME cell 导出、单张图片预处理与故障注入测试 |
+| tests/ | 231 项通过、4 项跳过（2026-12-07，无 PyTorch）：数值、数据划分、训练集预处理、权重方向、光路复用、批量传播、离线模型重放、Lumerical 映射、严格被动性、步长/相位链、FDE 实部相位、EME cell 导出、单张图片预处理与故障注入测试 |
 | demo.py、demo_week02.py、verify_week02.py | 前两阶段的示例与批量验证 |
 | docs/technical-standards.md | 全组交给 AI 的统一数学规则 |
 

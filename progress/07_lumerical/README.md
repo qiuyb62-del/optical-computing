@@ -339,7 +339,7 @@ $py = "D:\Program Files\ANSYS Inc\v252\Lumerical\python-3.13.1\python.exe"
 & $py lumerical\make_report.py
 ```
 
-Python 回归：`.\.venv\Scripts\python.exe -m pytest -q`，截至 2026-12-07 为 **225 passed, 4 skipped**（未安装 PyTorch）。
+Python 回归：`.\.venv\Scripts\python.exe -m pytest -q`，截至 2026-12-07 为 **231 passed, 4 skipped**（未安装 PyTorch）。
 
 ## 7. 明确未完成/边界
 

@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-07",
+  "seed": 20261109,
+  "scope": "Full 10000 checksum-verified official MNIST test images converted to white-background black-ink arrays and sent to each canvas preprocessor at 28x28. This is not fresh handwritten-canvas accuracy.",
+  "plan": "One fixed evaluation of legacy and corrected pipelines with the same frozen seed20261109 model; no tuning or refitting.",
+  "rejection_policy": "Report both full10000 accuracy with rejected inputs counted as errors and accepted-only accuracy. No silently excluded records.",
+  "provenance": {
+    "official_test_images_md5": "9fb629c4189551a2d022fa330f9573f3",
+    "official_test_labels_md5": "ec29112dd5afa0611ce80d1b7f02629c",
+    "model_sha256": "3fb19a7d66c3b75f713cbf43bded94e40b7b0e346a32da6bd5c5d6e0b5013f27",
+    "pca_sha256": "4af7419c7f6fd8d828d968f78e5676b49b1a4e2f01c85ced2c38e1ec19afffee",
+    "old_source_sha256": "c787bdcb14bd91ea17709d43fbcdceae92ed42f5f8a953206a5b3d6c684f97a6",
+    "new_source_sha256": "f7e639b35ed2c06b0df379b6ec1e32bcefaebf4b79e3c2a0b2a2d00055a8920e",
+    "baseline_commit": "3bf47078d2e9239df14624c5b791a63d7ba73320",
+    "source_file": "lumerical/live_digit.py"
+  },
+  "metrics": {
+    "official_original": {
+      "total_samples": 10000,
+      "accepted_samples": 10000,
+      "rejected_samples": 0,
+      "correct": 9199,
+      "accuracy_full10000_rejects_count_as_errors": 0.9199,
+      "accuracy_accepted_only": 0.9199,
+      "rejections": [],
+      "per_class": {
+        "0": {
+          "total_samples": 980,
+          "accepted_samples": 980,
+          "correct": 940,
+          "accuracy_full_class": 0.9591836734693877
+        },
+        "1": {
+          "total_samples": 1135,
+          "accepted_samples": 1135,
+          "correct": 1113,
+          "accuracy_full_class": 0.9806167400881057
+        },
+        "2": {
+          "total_samples": 1032,
+          "accepted_samples": 1032,
+          "correct": 945,
+          "accuracy_full_class": 0.9156976744186046
+        },
+        "3": {
+          "total_samples": 1010,
+          "accepted_samples": 1010,
+          "correct": 911,
+          "accuracy_full_class": 0.901980198019802
+        },
+        "4": {
+          "total_samples": 982,
+          "accepted_samples": 982,
+          "correct": 916,
+          "accuracy_full_class": 0.9327902240325866
+        },
+        "5": {
+          "total_samples": 892,
+          "accepted_samples": 892,
+          "correct": 797,
+          "accuracy_full_class": 0.8934977578475336
+        },
+        "6": {
+          "total_samples": 958,
+          "accepted_samples": 958,
+          "correct": 900,
+          "accuracy_full_class": 0.9394572025052192
+        },
+        "7": {
+          "total_samples": 1028,
+          "accepted_samples": 1028,
+          "correct": 926,
+          "accuracy_full_class": 0.9007782101167315
+        },
+        "8": {
+          "total_samples": 974,
+          "accepted_samples": 974,
+          "correct": 861,
+          "accuracy_full_class": 0.8839835728952772
+        },
+        "9": {
+          "total_samples": 1009,
+          "accepted_samples": 1009,
+          "correct": 890,
+          "accuracy_full_class": 0.8820614469772051
+        }
+      }
+    },
+    "old_canvas_preprocess": {
+      "total_samples": 10000,
+      "accepted_samples": 9999,
+      "rejected_samples": 1,
+      "correct": 6472,
+      "accuracy_full10000_rejects_count_as_errors": 0.6472,
+      "accuracy_accepted_only": 0.6472647264726472,
+      "rejections": [
+        {
+          "index": 2786,
+          "official_label": 1,
+          "error": "stroke is too small to recognize"
+        }
+      ],
+      "per_class": {
+        "0": {
+          "total_samples": 980,
+          "accepted_samples": 980,
+          "correct": 885,
+          "accuracy_full_class": 0.9030612244897959
+        },
+        "1": {
+          "total_samples": 1135,
+          "accepted_samples": 1134,
+          "correct": 986,
+          "accuracy_full_class": 0.8687224669603524
+        },
+        "2": {
+          "total_samples": 1032,
+          "accepted_samples": 1032,
+          "correct": 903,
+          "accuracy_full_class": 0.875
+        },
+        "3": {
+          "total_samples": 1010,
+          "accepted_samples": 1010,
+          "correct": 892,
+          "accuracy_full_class": 0.8831683168316832
+        },
+        "4": {
+          "total_samples": 982,
+          "accepted_samples": 982,
+          "correct": 741,
+          "accuracy_full_class": 0.754582484725051
+        },
+        "5": {
+          "total_samples": 892,
+          "accepted_samples": 892,
+          "correct": 603,
+          "accuracy_full_class": 0.6760089686098655
+        },
+        "6": {
+          "total_samples": 958,
+          "accepted_samples": 958,
+          "correct": 584,
+          "accuracy_full_class": 0.6096033402922756
+        },
+        "7": {
+          "total_samples": 1028,
+          "accepted_samples": 1028,
+          "correct": 113,
+          "accuracy_full_class": 0.10992217898832685
+        },
+        "8": {
+          "total_samples": 974,
+          "accepted_samples": 974,
+          "correct": 625,
+          "accuracy_full_class": 0.6416837782340863
+        },
+        "9": {
+          "total_samples": 1009,
+          "accepted_samples": 1009,
+          "correct": 140,
+          "accuracy_full_class": 0.13875123885034688
+        }
+      }
+    },
+    "new_canvas_preprocess": {
+      "total_samples": 10000,
+      "accepted_samples": 10000,
+      "rejected_samples": 0,
+      "correct": 9198,
+      "accuracy_full10000_rejects_count_as_errors": 0.9198,
+      "accuracy_accepted_only": 0.9198,
+      "rejections": [],
+      "per_class": {
+        "0": {
+          "total_samples": 980,
+          "accepted_samples": 980,
+          "correct": 940,
+          "accuracy_full_class": 0.9591836734693877
+        },
+        "1": {
+          "total_samples": 1135,
+          "accepted_samples": 1135,
+          "correct": 1113,
+          "accuracy_full_class": 0.9806167400881057
+        },
+        "2": {
+          "total_samples": 1032,
+          "accepted_samples": 1032,
+          "correct": 945,
+          "accuracy_full_class": 0.9156976744186046
+        },
+        "3": {
+          "total_samples": 1010,
+          "accepted_samples": 1010,
+          "correct": 910,
+          "accuracy_full_class": 0.900990099009901
+        },
+        "4": {
+          "total_samples": 982,
+          "accepted_samples": 982,
+          "correct": 917,
+          "accuracy_full_class": 0.9338085539714868
+        },
+        "5": {
+          "total_samples": 892,
+          "accepted_samples": 892,
+          "correct": 798,
+          "accuracy_full_class": 0.8946188340807175
+        },
+        "6": {
+          "total_samples": 958,
+          "accepted_samples": 958,
+          "correct": 900,
+          "accuracy_full_class": 0.9394572025052192
+        },
+        "7": {
+          "total_samples": 1028,
+          "accepted_samples": 1028,
+          "correct": 926,
+          "accuracy_full_class": 0.9007782101167315
+        },
+        "8": {
+          "total_samples": 974,
+          "accepted_samples": 974,
+          "correct": 859,
+          "accuracy_full_class": 0.8819301848049281
+        },
+        "9": {
+          "total_samples": 1009,
+          "accepted_samples": 1009,
+          "correct": 890,
+          "accuracy_full_class": 0.8820614469772051
+        }
+      }
+    }
+  },
+  "old_to_new": {
+    "prediction_changed": 3415,
+    "incorrect_to_correct": 2949,
+    "correct_to_incorrect": 223
+  },
+  "independent_original_test_replay": {
+    "samples": 10000,
+    "digital_correct": 9199,
+    "cached_H_correct": 9199,
+    "prediction_agreement": 1.0,
+    "saved_prediction_arrays_match": true,
+    "training_performed": false,
+    "lumerical_solver_rerun": false
+  },
+  "tests": {
+    "passed": 231,
+    "skipped": 4,
+    "skip_reason": "PyTorch not installed"
+  },
+  "fresh_handwriting_accuracy": null,
+  "fresh_handwriting_accuracy_note": "No independently labelled held-out drawing set was evaluated. Do not interpret this regression benchmark as handwriting accuracy."
+}

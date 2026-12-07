@@ -29,7 +29,9 @@ python lumerical/live_digit_ui.py --default-mode cached --out work/presentation-
 
 `check_presentation.py` 检查张量、Iris、20 张 MNIST 固定示例、缓存画板、历史 live 记录和 16 通道/240 MZI 拓扑。历史检查会重新计算 PCA 与数字线性输出，并核对图像、模型和 PCA；模型 JSON 只允许 Git 的 LF/CRLF 换行差异。**六项通过表示离线演示资产与计算可用，不表示重新训练了模型、重新测试了全量 MNIST 或启动了 Lumerical。**
 
-2026-12-07 核验：六项离线检查通过；`python -m pytest -q` 为 **225 passed, 4 skipped**（未安装 PyTorch，跳过训练相关测试）。本次核验在 Mac 上完成；Windows 原生求解器没有重新运行。浏览器实测已验证画板缓存识别（数字/光路均预测 1）、历史记录回放、返回画板后状态恢复、仅数字模式及清空后旧结果撤下。
+2026-12-07 核验：六项离线检查通过；`python -m pytest -q` 为 **231 passed, 4 skipped**（未安装 PyTorch，跳过训练相关测试）。本次核验在 Mac 上完成；Windows 原生求解器没有重新运行。浏览器实测已验证画板缓存识别（数字/光路均预测 1）、历史记录回放、返回画板后状态恢复、仅数字模式及清空后旧结果撤下。
+
+**画板质量说明（2026-12-07）：** 修复了旧画板外框居中与最近邻缩放的问题。固定官方图片的预处理回归对照从 64.72% 恢复为 91.98%，详见[复核记录](../progress/08_live_digit/preprocessing_audit_20261207/README.md)。这项结果与 91.99% 官方准确率都不能代替现场手写准确率；演示前应由组员独立书写、先记录标签再统计识别表现。离线预检检查计算一致性，不证明任意手写可正确识别。
 
 ## 3. 建议的 8–10 分钟顺序
 
