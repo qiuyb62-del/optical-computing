@@ -3,6 +3,8 @@
 Rows are samples. Each local 2x2 transformation acts on two columns only.
 Batching changes software scheduling, not the optical circuit or noise model.
 """
+from numbers import Integral
+
 import numpy as np
 from .mzi import mzi_matrix
 from .svd_matmul import SVDCircuit, SVDPropagation
@@ -43,6 +45,31 @@ def trace_batch(E, circuit):
     except FloatingPointError as exc:
         raise ValueError("propagation exceeded the finite complex128 range; rescale W or E") from exc
     return SVDPropagation(first, attenuated, optical, restored)
+
+
+def propagate_tensor(E, circuit, *, axis=-1, restore_scale=True):
+    """Apply one compiled square optical transform along a tensor axis.
+
+    ``E`` may be a vector or an array with any number of batch dimensions.
+    The selected axis must contain ``circuit.size`` complex field channels.
+    Other axes retain their order. All vectors reuse the same ideal or fixed
+    nonideal circuit. ``restore_scale=False`` returns passive optical fields.
+    """
+    if not isinstance(circuit, (SVDCircuit, NonidealCircuit)):
+        raise ValueError("expected an ideal or static nonideal circuit")
+    if isinstance(axis, (bool, np.bool_)) or not isinstance(axis, Integral):
+        raise ValueError("axis must be an integer")
+    fields = np.asarray(E, dtype=np.complex128)
+    if fields.ndim == 0 or fields.size == 0:
+        raise ValueError("tensor must contain at least one nonempty channel axis")
+    if not -fields.ndim <= axis < fields.ndim:
+        raise ValueError("axis is outside the tensor dimensions")
+    ordered = np.moveaxis(fields, axis, -1)
+    if ordered.shape[-1] != circuit.size:
+        raise ValueError("selected tensor axis must match the circuit size")
+    traced = trace_batch(ordered.reshape(-1, circuit.size), circuit)
+    output = traced.restored_output if restore_scale else traced.optical_output
+    return np.moveaxis(output.reshape(ordered.shape), -1, axis)
 
 
 def optical_forward_batch(X, weights, circuit):

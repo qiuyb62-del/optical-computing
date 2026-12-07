@@ -339,16 +339,16 @@ $py = "D:\Program Files\ANSYS Inc\v252\Lumerical\python-3.13.1\python.exe"
 & $py lumerical\make_report.py
 ```
 
-Python 回归：`.\.venv\Scripts\python.exe -m pytest -q`，当前 **207 passed, 4 skipped**。
+Python 回归：`.\.venv\Scripts\python.exe -m pytest -q`，截至 2026-12-07 为 **225 passed, 4 skipped**（未安装 PyTorch）。
 
 ## 7. 明确未完成/边界
 
-- 16 通道网络只做了频域复数 H 提取和 H 回灌混合推理；没有为 16 通道搭建 16 路 I/Q 时域接收器。
-- 时域 I/Q 只对 4×4 SVD 的 3 组输入做了直接验证，没有逐张 MNIST 图片做瞬态仿真。
+- 本阶段的 16 通道 AI 批量结果来自频域复数 H 与混合推理；后续[第八阶段](../08_live_digit/README.md)已完成单张输入的 16 路 I/Q 时域接收，不能再把“没有 16 路时域”作为当前项目状态。
+- 本阶段直接验证了 4×4 SVD 的 3 组时域输入；第八阶段补充单张 16 路时域记录。没有逐张 MNIST 图片做瞬态仿真。
 - 非理想静态误差只在 4×4 上验证；16 通道没有重复全部误差扫描。
 - 没有加入校准优化、噪声训练或动态噪声；没有声称硬件测量、速度或能耗优势。
 - 旧 2D FDTD 是 z-invariant slab，不是 0.5×0.22 µm 条波导，`T>1`，只作历史诊断。
 - 新 slab 诊断的 mesh 2/3/4 已稳定，但 `max T=1.00000497`，严格被动性仍未通过；参考面位置、源距离、PML 层数和时间窗的逐项对照还没有做，不能把 4.97 ppm 残差唯一归因。
-- 3D EME 已得到 2×2 非零候选 S，但 `max|S|`/最大奇异值约 `1.0000000000000189 > 1`，`strict_raw_passive=false`；长度 10/10.1/10.2 µm 反推 `neff=2.436366`，与 FDE `2.445748` 的 100 µm 相位差 `3.803 rad`，不一致。没有有效器件验收。
+- 第三轮 3D EME 的候选 S 存在被动性与相位不一致问题；后续匹配核心网格后，10/10.1 µm 的相位与同配置 FDE 数值一致且原始 S 通过被动性检查。但第三长度、实际网格与端口/cell 证据仍不完整，不能当作器件验收完成。最新汇总见 [device_precision_20261118](device_precision_20261118/README.md)。
 - FDE 第四轮 10/5/2.5/1.25 nm 的模式重叠 ≥0.9994，但 5→2.5 nm 仍为 `0.03691 rad`；0.625 nm 因约 5.16 GB、超过 10 分钟未完成。`phase_mesh_converged=false`，没有把传播相位回灌 240-MZI 主电路。
 - 没有做 3D FDTD 或整个 240-MZI 网络的 FDTD。

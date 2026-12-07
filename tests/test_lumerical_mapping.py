@@ -134,7 +134,13 @@ class FakeForwardApp:
 
     def getresult(self, name, result):
         if self.mode == "missing":
-            raise RuntimeError("Can not find result 'transmission' in provider")
+            raise RuntimeError(f"Can not find result '{result}' in the result provider '{name}'")
+        if self.mode == "missing_instrument":
+            raise RuntimeError(f"analysis object {name} not found")
+        if self.mode == "missing_other_result":
+            raise RuntimeError(f"Can not find result 'unrelated' in the result provider '{name}'")
+        if self.mode == "missing_other_provider":
+            raise RuntimeError(f"Can not find result '{result}' in the result provider 'OTHER_ONA'")
         if self.mode == "api_error":
             raise RuntimeError("solver failed")
         if self.mode == "no_field":
@@ -163,7 +169,8 @@ def test_extract_forward_rejects_invalid_data_even_with_low_power():
     inputs = [Port("in0", "p"), Port("in1", "p")]
     outputs = [Port("out0", "p"), Port("out1", "p")]
     small = np.full((2, 2), 1e-13)
-    for mode in ("api_error", "no_field", "empty", "nan"):
+    for mode in ("api_error", "no_field", "empty", "nan", "missing_instrument",
+                 "missing_other_result", "missing_other_provider"):
         with pytest.raises(RuntimeError):
             extract_forward(FakeForwardApp(mode), "ONA", inputs, outputs,
                             zero_power_map=small)

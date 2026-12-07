@@ -1,8 +1,8 @@
 """Presentation UI for one handwritten digit through the 16-channel layer.
 
 Layout follows the demo spec: input (left), 16-channel matrix comparison
-(center), classification (right).  The default mode is the saved optical
-matrix so an 8 GB demo laptop does not need to start Lumerical.  A separate
+(center), classification (right). Use ``--default-mode cached`` for offline
+rehearsals or the default live mode on the Lumerical machine. A separate
 history view replays a saved live run.
 
 Transport is stdlib HTTP + JSON; the recognition itself is in live_digit.py.

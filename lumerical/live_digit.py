@@ -124,7 +124,7 @@ def digital_forward(x, weights):
             "probabilities": prob, "prediction": int(np.argmax(logits))}
 
 
-def cached_forward(x, *, path: Path = CACHED_H):
+def cached_forward(x, *, path: Path = CACHED_H, weights=None):
     """Explicit cached-H demo: s * H @ x, not a live simulation."""
     if not Path(path).is_file():
         raise FileNotFoundError(f"missing cached 16x16 H: {path}")
@@ -133,6 +133,15 @@ def cached_forward(x, *, path: Path = CACHED_H):
     s = float(data["recovery_scale"])
     if H.shape != (16, 16) or not np.all(np.isfinite(H)):
         raise ValueError("cached H must be a finite 16x16 complex matrix")
+    if not np.isfinite(s) or s < 1.0:
+        raise ValueError("cached recovery scale must be finite and at least one")
+    if weights is not None:
+        from lumerical.validation import compare_complex
+
+        check = compare_complex(s * H, np.asarray(weights["W1"], dtype=complex))
+        if not check["passed"]:
+            raise ValueError("cached optical matrix does not match the selected model; "
+                             "use seed 20261109 or generate its matching matrix")
     restored = s * (H @ np.asarray(x, dtype=complex))
     return {
         "raw_optical": H @ np.asarray(x, dtype=complex),
@@ -234,7 +243,7 @@ def recognize_pixels(pixels, width: int, height: int, *, seed=20261109,
     }
     if mode != "digital":
         live = (live_forward(x, model["weights"], seed=seed)
-                if mode == "live" else cached_forward(x))
+                if mode == "live" else cached_forward(x, weights=model["weights"]))
         restored = live["restored"]
         optical = _forward_from_linear(restored.real, model["weights"])
         norm = max(float(np.linalg.norm(digital["linear"])), 1e-30)

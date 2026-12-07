@@ -1,7 +1,7 @@
 # 单张手写数字：16 通道 INTERCONNECT 现场闭环
 
 日期：2026-11-18  
-状态：**最小闭环已完成并实际运行一次；不是任意手写图片精度保证，也不是完整 10,000 张逐张仿真。**
+状态：**最小闭环已完成，并保留两次实际运行记录；不是任意手写图片精度保证，也不是完整 10,000 张逐张仿真。**
 
 ## 0. 光路模型图与验收截图
 
@@ -108,7 +108,7 @@ session 包含：
 四种来源：
 
 - 本次已运行 Lumerical 电路仿真（红色 LIVE，显示实测耗时）；
-- 本次使用已保存的光路矩阵（默认，明确“本次未启动求解器”）；
+- 本次使用已保存的光路矩阵（明确“本次未启动求解器”）；
 - 本次仅运行软件计算（无光路误差对照）；
 - 历史回放 · 已完成的 Lumerical 仿真（独立视图，读取 `session_5a8b4f9112.json`，显示记录编号和“返回画板”）。
 
@@ -152,7 +152,9 @@ http://127.0.0.1:8765/
 
 LIVE 徽标只在 `live_interconnect_called=true` 时出现；缓存 H 和仅数字分别是灰色 CACHED/DIGITAL，不会伪装成现场求解。
 
-无 Lumerical 时可先快速看界面：
+无 Lumerical 时，推荐先运行 `python check_presentation.py`，再用 `python lumerical/live_digit_ui.py --default-mode cached --out work/presentation-sessions` 演示缓存 H 对照。完整讲解与现场检查见 [pre 指南](../../docs/presentation-guide.md)。
+
+如果只需要数字基线：
 
 ```powershell
 .\.venv\Scripts\python.exe lumerical\live_digit_ui.py --digital-only
@@ -177,14 +179,14 @@ LIVE 徽标只在 `live_interconnect_called=true` 时出现；缓存 H 和仅数
 - 空白画布会拒绝；
 - 28×28 裁剪/缩放/居中；
 - 模型/PCA 哈希校验；
-- 16 通道 live 路径实际跑通一次；
+- 16 通道 live 路径保留两次运行记录；
 - 数字/光路预测一致，线性相对误差约 `4×10⁻¹⁵`；
 - 缓存 H 模式明确标记为非现场。
 
 未验证/边界：
 
 - 不是任意手写图片都能正确识别；91.99% 是官方测试集上的冻结模型结果，不是现场精度；
-- 界面每次 live 识别都会重新建立 16 通道电路，首张约 124 秒；尚未实现会话级电路复用；
+- 界面每次 live 识别都会重新建立 16 通道电路，已保存的两次单张约 97–124 秒；尚未实现会话级电路复用；
 - 没有逐张跑 10,000 张 MNIST 的 INTERCONNECT 瞬态；
 - 没有将 FDTD/EME 器件精度与这个应用绑定；
 - 上传图片的预处理是黑底白字假设（画板默认白底黑字），复杂照片需要先手动调整。

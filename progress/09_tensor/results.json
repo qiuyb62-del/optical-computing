@@ -1,0 +1,40 @@
+{
+  "backend": "Python MZI propagation",
+  "operation": "Y[a,b,i] = sum_j W[i,j] X[a,b,j]",
+  "input_shape": [
+    2,
+    3,
+    4
+  ],
+  "weight_shape": [
+    4,
+    4
+  ],
+  "output_shape": [
+    2,
+    3,
+    4
+  ],
+  "channel_axis": 2,
+  "vectors_using_same_circuit": 6,
+  "mzi_count": 12,
+  "recovery_scale": 5.074202229610056,
+  "restored_check": {
+    "absolute_error": 1.633886600089979e-14,
+    "reference_norm": 23.293717953692344,
+    "relative_error": 7.014280001750376e-16,
+    "criterion": "relative",
+    "absolute_limit": 2.3293717953692344e-09,
+    "passed": true
+  },
+  "optical_check": {
+    "absolute_error": 3.2508773480530895e-15,
+    "reference_norm": 4.590616790510225,
+    "relative_error": 7.081569855217146e-16,
+    "criterion": "relative",
+    "absolute_limit": 4.590616790510225e-10,
+    "passed": true
+  },
+  "passivity_passed": true,
+  "passed": true
+}

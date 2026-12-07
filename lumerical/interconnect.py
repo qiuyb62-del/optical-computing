@@ -25,6 +25,7 @@ from dataclasses import dataclass
 import json
 import math
 import os
+import re
 from pathlib import Path
 import sys
 import time
@@ -394,8 +395,13 @@ def _transmission(app, ona: str, index: int) -> complex:
     try:
         data = app.getresult(ona, result_name)
     except Exception as exc:
-        message = str(exc).lower()
-        if "can not find result" in message or "not found" in message:
+        # Only the requested result on the requested provider can use the
+        # independent power bound. A missing instrument or API is a failure.
+        missing_result = (
+            r"can not find result ['\"]" + re.escape(result_name)
+            + r"['\"] in the result provider ['\"]" + re.escape(ona) + r"['\"]"
+        )
+        if re.search(missing_result, str(exc), flags=re.IGNORECASE):
             raise ONAResultMissing(
                 f"ONA omitted {result_name} from {ona}") from exc
         raise ONAResultInvalid(

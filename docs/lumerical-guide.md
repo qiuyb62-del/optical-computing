@@ -1,6 +1,6 @@
 # Lumerical 光路实现与操作指南
 
-本指南对应第七阶段（`progress/07_lumerical/`）。目标是让组员能在本机重新打开工程、重建电路、运行频域/时域实验，并准确理解哪些是实际运行结果、哪些只是生成脚本。
+本指南以第七阶段（`progress/07_lumerical/`）为主；单张 16 路时域闭环见[第八阶段](../progress/08_live_digit/README.md)，展示入口见 [pre 指南](presentation-guide.md)。目标是让组员能在本机重新打开工程、重建电路、运行频域/时域实验，并准确理解哪些是实际运行结果、哪些只是生成脚本。
 
 ## 1. 安装、版本与许可证
 
@@ -170,7 +170,7 @@ $py = "D:\Program Files\ANSYS Inc\v252\Lumerical\python-3.13.1\python.exe"
 & $py lumerical\run_iris4.py
 & $py lumerical\run_mnist16.py          # 首次无 raw 数据时加 --download
 & $py lumerical\run_device_fdtd_slab.py
-& $py lumerical\run_device_eme_minimal.py   # 只建布局；--run 尚未在本机完成
+& $py lumerical\run_device_eme_minimal.py   # 默认只建布局；求解和完整性状态见第七阶段记录
 ```
 
 `run_mnist16.py` 会在打开 Lumerical 之前检查冻结模型、PCA、参考预测和 10,000 张官方测试数据；缺数据会立即报错，不会先花时间建 240 个 MZI。首次运行可用：
@@ -313,12 +313,12 @@ complete = false
 | 验证 | 做了什么 | 不能声称什么 |
 |---|---|---|
 | 频域 H | ONA 逐输入提取完整复矩阵 | 不能声称每张图片都做了瞬态仿真 |
-| 时域 I/Q | 直接编码 3 组 4 通道输入，PD 平衡读出 | 不能声称 10,000 张 MNIST 都逐张时域仿真 |
+| 时域 I/Q | 本阶段 3 组 4 通道输入；第八阶段补充单张 16 通道输入，PD 平衡读出 | 不能声称 10,000 张 MNIST 都逐张时域仿真 |
 | 混合推理 | Lumerical H 导回 NumPy，跑完整测试集 | 必须标注“传输矩阵提取后的混合推理” |
 
 ## 10. 已知限制
 
-- 16 通道网络只做频域 H 和混合推理；没有 16 路时域 I/Q。
+- 第七阶段的 16 通道批量 AI 验证使用频域 H 和混合推理；第八阶段已完成单张输入的 16 路时域 I/Q。全测试集没有逐张瞬态求解。
 - 非理想静态误差只在 4×4 上验证。
 - 2D FDTD 未得到收敛 S 参数；没有 3D FDTD 或全 240-MZI 的 FDTD。
 - 没有校准、噪声训练、动态噪声、真实接收机标定、速度/能耗结论。
