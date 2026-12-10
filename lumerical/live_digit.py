@@ -149,6 +149,49 @@ def digital_forward(x, weights):
             "probabilities": prob, "prediction": int(np.argmax(logits))}
 
 
+def _align_canvas_input(image, pca, weights):
+    """Choose a subpixel alignment with the frozen digital reference."""
+    # A half-pixel translation is the average of adjacent pixels. Permit it
+    # only on sides with room to move the full stroke inside the input frame.
+    padded = np.pad(image.astype(float), 1)
+    center = slice(1, 29)
+    horizontal = [(0, center)]
+    vertical = [(0, center)]
+    if not image[:, 0].any():
+        horizontal.append((-0.5, slice(2, 30)))
+    if not image[:, -1].any():
+        horizontal.append((0.5, slice(0, 28)))
+    if not image[0, :].any():
+        vertical.append((-0.5, slice(2, 30)))
+    if not image[-1, :].any():
+        vertical.append((0.5, slice(0, 28)))
+
+    candidates = []
+    offsets = []
+    for dx, columns in horizontal:
+        for dy, rows in vertical:
+            translated = (
+                padded[center, center] + padded[rows, center]
+                + padded[center, columns] + padded[rows, columns]
+            ) / 4
+            candidates.append(np.rint(translated).astype(np.uint8))
+            offsets.append((dx, dy))
+
+    images = np.stack(candidates)
+    features = pca.transform(images)
+    predictions = [digital_forward(feature, weights) for feature in features]
+    # Balance confidence, PCA reconstruction error, and movement from the
+    # original center. These weights were selected on the MNIST validation split.
+    centered = images.reshape(len(images), -1) / 255.0 - pca.mean
+    residual_energy = np.sum(centered**2, axis=1) - np.sum(features**2, axis=1)
+    distance_squared = np.sum(np.square(offsets), axis=1)
+    confidence = np.array([result["probabilities"].max() for result in predictions])
+    scores = np.log(confidence) - 0.075 * residual_energy - 1.5 * distance_squared
+    scores[0] += 0.03
+    selected = int(np.argmax(scores))
+    return images[selected], features[selected], predictions[selected], offsets[selected]
+
+
 def cached_forward(x, *, path: Path = CACHED_H, weights=None):
     """Explicit cached-H demo: s * H @ x, not a live simulation."""
     if not Path(path).is_file():
@@ -238,10 +281,10 @@ def recognize_pixels(pixels, width: int, height: int, *, seed=20261109,
     simulate = mode == "live"
     model, pca = load_assets(seed)
     image, meta = preprocess_canvas(pixels, width, height)
-    x = pca.transform(image[None, :, :])[0]
+    image, x, digital, offset = _align_canvas_input(image, pca, model["weights"])
     if not np.all(np.isfinite(x)):
         raise RuntimeError("PCA produced non-finite features")
-    digital = digital_forward(x, model["weights"])
+    meta["alignment"] = {"algorithm": "half_pixel_pca_confidence", "offset_xy": list(offset)}
     result = {
         "stage": "live_digit_single",
         "seed": int(seed),
