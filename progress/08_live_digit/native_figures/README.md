@@ -44,6 +44,26 @@ Suggested caption:
 > neff = 2.44267 and TE fraction = 98.58%. This is a device-level mode result,
 > not a system-level field map.
 
+## Figure 11 - native single MZI
+
+![Figure 11](figure11_single_mzi_native.png)
+
+- Built with the project's own `add_mzi()` model from
+  `lumerical/interconnect.py`.
+- Shows the real INTERCONNECT elements: one input phase shifter, two 2x2
+  couplers, one arm phase shifter, and two output phase shifters.
+- Representative gate values: `phi = 0.7 rad`, `theta = 0.8 rad`; the arm
+  phase is `2*theta = 1.6 rad`, and the output phase is `-theta = -0.8 rad`.
+- Exported as native SVG from INTERCONNECT and rendered at high resolution.
+  Layout is arranged for legibility; not a new simulation result.
+
+Suggested caption:
+
+> **Figure 11.** Native INTERCONNECT single-MZI layout used by the 16-channel
+> mesh. Two 2x2 couplers are connected by an arm phase shifter (2theta), with
+> input phase phi and output phase -theta. Representative values phi = 0.7 rad
+> and theta = 0.8 rad. Layout only, not an additional simulation result.
+
 ## Reproduction
 
 Both figures were generated locally with the bundled Lumerical Python
