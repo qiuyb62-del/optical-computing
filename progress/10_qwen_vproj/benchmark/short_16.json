@@ -1,0 +1,114 @@
+{
+  "stage": "qwen_vproj_short_benchmark",
+  "size": 16,
+  "started": "2026-12-11T10:36:30+0800",
+  "status": "ok",
+  "stage_reached": "estimate",
+  "weights_file": "C:\\Users\\hfd\\Documents\\deepseek-harness\\default-workspace\\optical-computing-git\\progress\\10_qwen_vproj\\v_proj_layer0.npz",
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python": "3.13.0",
+    "numpy": "2.4.1",
+    "lumerical_version": "MAJORRELEASE=2025R2\nMINORRELEASE=0\nBUILDNUMBER=4175\nNUPKGNUMBER=9\nNUPKGSRCHASH=9c174f227f2178d520b805f03688fb9334ac4d9c"
+  },
+  "ports": [
+    0,
+    5,
+    10,
+    15
+  ],
+  "port_timings": [
+    {
+      "input": 0,
+      "wall_seconds": 5.279252599924803,
+      "solve_seconds": 5.204055699985474,
+      "read_seconds": 0.042079399805516005,
+      "outputs_read": 16,
+      "relative_error": 4.2284929080185436e-15,
+      "max_absolute_error": 1.524275290586739e-16
+    },
+    {
+      "input": 5,
+      "wall_seconds": 7.396818299777806,
+      "solve_seconds": 6.457716099917889,
+      "read_seconds": 0.0723985000513494,
+      "outputs_read": 16,
+      "relative_error": 4.9042884255529585e-15,
+      "max_absolute_error": 8.46347934297883e-17
+    },
+    {
+      "input": 10,
+      "wall_seconds": 8.013686600141227,
+      "solve_seconds": 6.969785000197589,
+      "read_seconds": 0.04159709997475147,
+      "outputs_read": 16,
+      "relative_error": 4.137562397603393e-15,
+      "max_absolute_error": 9.10206805969148e-17
+    },
+    {
+      "input": 15,
+      "wall_seconds": 7.074157699942589,
+      "solve_seconds": 6.085584599990398,
+      "read_seconds": 0.052987199742347,
+      "outputs_read": 16,
+      "relative_error": 5.036518453797362e-15,
+      "max_absolute_error": 7.207828762889019e-17
+    }
+  ],
+  "peak_rss_mb": 711.5,
+  "compile": {
+    "seconds": 0.008108200039714575,
+    "mzi_per_mesh": 120,
+    "mzi_total": 240,
+    "recovery_scale": 1.0,
+    "sigma_max": 0.07917995730950295
+  },
+  "build": {
+    "app_create_seconds": 3.828277099877596,
+    "svd_seconds": 28.64249090012163,
+    "ona_seconds": 0.041753100231289864,
+    "connections_seconds": 0.056143800262361765,
+    "seconds": 28.74038780061528,
+    "size": 16,
+    "elements": 1456,
+    "ona_inputs": 16
+  },
+  "reuse": {
+    "block_origin": [
+      32,
+      32
+    ],
+    "compile_seconds": 0.007928099948912859,
+    "update_seconds": 4.571345000062138,
+    "updates_applied": 1008,
+    "verify_port": 10,
+    "verify_wall_seconds": 6.554194200318307,
+    "verify_solve_seconds": 6.460078100208193,
+    "verify_read_seconds": 0.0510817002505064,
+    "relative_error": 4.420535742724482e-15,
+    "max_absolute_error": 5.0416313951022114e-17
+  },
+  "timing": {
+    "measured_ports": 4,
+    "mean_wall_seconds": 6.940978799946606,
+    "mean_solve_seconds": 6.1792853500228375,
+    "mean_read_seconds": 0.05226554989349097,
+    "total_measured_seconds": 27.763915199786425
+  },
+  "partial_matrix": "C:\\Users\\hfd\\Documents\\deepseek-harness\\default-workspace\\optical-computing-git\\progress\\10_qwen_vproj\\benchmark\\partial_H_16.npz",
+  "estimate": {
+    "blocks": 448,
+    "ports_per_block": 16,
+    "single_block_full_build_seconds": 139.8041567998007,
+    "single_block_reuse_seconds": 115.63511399924755,
+    "layer_rebuild_seconds": 62632.26224631071,
+    "layer_reuse_seconds": 51828.700114463456,
+    "formula": {
+      "block_full": "compile + build + N * mean_port_wall",
+      "block_reuse": "compile + update + N * mean_port_wall",
+      "layer_rebuild": "blocks * block_full",
+      "layer_reuse": "blocks*compile + first_build + (blocks-1)*update + blocks*N*mean_port_wall"
+    }
+  },
+  "memory_note": "peak sampled as process-tree RSS bytes, converted to MiB"
+}

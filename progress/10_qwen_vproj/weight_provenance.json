@@ -1,0 +1,19 @@
+{
+  "source": "ModelScope / Qwen/Qwen2.5-0.5B-Instruct",
+  "url": "https://www.modelscope.cn/api/v1/models/Qwen/Qwen2.5-0.5B-Instruct/repo?Revision=master&FilePath=model.safetensors",
+  "tensor": "model.layers.0.self_attn.v_proj.weight",
+  "shape": [
+    128,
+    896
+  ],
+  "dtype": "BF16",
+  "full_file_bytes": 988097824,
+  "full_file_etag": "B29F767802470C0D37113616AF61E2F6-95",
+  "tensor_range_bytes": 229376,
+  "min": -0.0947265625,
+  "max": 0.12109375,
+  "std": 0.01147203444728321,
+  "sha256_of_tensor_npy_bytes": "667847b22d51e374355e7048cac0355687d46691abd2f40bac5a7683ca52b993",
+  "fetched": "2026-12-11T11:07:22+0800",
+  "note": "Only the layer-0 v_proj tensor was fetched by HTTP Range; the 988 MB checkpoint was not downloaded."
+}

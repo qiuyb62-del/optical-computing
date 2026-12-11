@@ -505,17 +505,25 @@ class PowerZeroProver:
 
 
 def extract_forward(app, ona: str, inputs, outputs, *, zero_power_map=None,
-                    diagnostics=None) -> np.ndarray:
+                    diagnostics=None, ports=None, timings=None) -> np.ndarray:
     """Return H[out, in] by exciting each left input and reading all right outputs.
 
     Only a genuinely omitted exact-zero ONA result may use the independent
     power map.  Malformed data, API failures and non-finite values abort.
     ``diagnostics`` (if provided) receives fallback entries and the power limit;
     fallback entries are *detection-limited zeros*, not measured complex zeros.
+
+    ``ports`` optionally selects input columns.  Unselected columns remain zero
+    in the returned matrix; this is intended for benchmarking a subset, not for
+    claiming a complete matrix.  ``timings`` may be a list that receives one
+    dict per measured port with solve/read seconds.
     """
     n = len(inputs)
     if len(outputs) != n:
         raise ValueError("testbench requires the same number of inputs and outputs")
+    selected = list(range(n)) if ports is None else [int(j) for j in ports]
+    if len(set(selected)) != len(selected) or any(j < 0 or j >= n for j in selected):
+        raise ValueError("ports must be unique indices in [0, n)")
     if zero_power_map is not None:
         zero_power_map = np.asarray(zero_power_map, dtype=float)
         if zero_power_map.shape != (n, n):
@@ -531,12 +539,15 @@ def extract_forward(app, ona: str, inputs, outputs, *, zero_power_map=None,
     for candidate in inputs:
         disconnect(app, Port(ona, "output"), candidate)
     previous = None
-    for j in range(n):
+    for j in selected:
         if previous is not None:
             app.switchtodesign()
             disconnect(app, Port(ona, "output"), previous)
         connect(app, Port(ona, "output"), inputs[j])
+        solve_start = time.perf_counter()
         app.run()
+        solve_seconds = time.perf_counter() - solve_start
+        read_start = time.perf_counter()
         for i in range(n):
             try:
                 H[i, j] = _transmission(app, ona, i + 1)
@@ -560,6 +571,14 @@ def extract_forward(app, ona: str, inputs, outputs, *, zero_power_map=None,
                     "status": "below_detection_limit",
                 })
                 H[i, j] = 0j
+        read_seconds = time.perf_counter() - read_start
+        if timings is not None:
+            timings.append({
+                "input": int(j),
+                "solve_seconds": float(solve_seconds),
+                "read_seconds": float(read_seconds),
+                "outputs_read": int(n),
+            })
         previous = inputs[j]
     if not np.all(np.isfinite(H)):
         raise RuntimeError("forward matrix contains non-finite values")

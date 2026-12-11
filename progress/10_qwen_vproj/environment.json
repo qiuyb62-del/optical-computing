@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-11T11:01:54+0800",
+  "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "cpu_name": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "cores": 4,
+  "logical_processors": 8,
+  "ram_bytes": 8472420352,
+  "ram_gib": 7.89,
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\hfd\\Documents\\deepseek-harness\\default-workspace\\optical-computing-git\\.venv\\Scripts\\python.exe",
+  "lumerical_version_raw": "MAJORRELEASE=2025R2\nMINORRELEASE=0\nBUILDNUMBER=4175\nNUPKGNUMBER=9\nNUPKGSRCHASH=9c174f227f2178d520b805f03688fb9334ac4d9c",
+  "lumerical_binary": "D:\\Program Files\\ANSYS Inc\\v252\\Lumerical\\bin\\interconnect.exe",
+  "lumerical_binary_version": "9.16.4175",
+  "lumapi": "D:\\Program Files\\ANSYS Inc\\v252\\Lumerical\\api\\python\\lumapi.py",
+  "ansyslmd_license_file": "1055@localhost",
+  "ansyslic_dir": "D:\\Program Files\\ANSYS Inc\\Shared Files\\Licensing",
+  "license_lmstat": "lmutil - Copyright (c) 1989-2024 Flexera. All Rights Reserved.\nFlexible License Manager status on Fri 12/11/2026 11:01\n\n[Detecting lmgrd processes...]\nLicense server status: 1055@localhost\n    License file(s) on localhost: D:\\Program Files\\ANSYS Inc\\Shared Files\\Licensing\\license_files\\ansyslmd.lic:\n\n localhost: license server UP v11.19.7\n\nVendor daemon status (on DESKTOP-NDH842O):\n\n  ansyslmd: UP v11.19.5\nFeature usage info:\n\nUsers of 1cfxmshpr:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of 1spacdes:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_a_ad:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_catv6_reader:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_dynamics_4_scdm:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_geometry:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_jt_reader:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_lmat:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_proe_reader:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_spaceclaim_3dpdf:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_spaceclaim_catv5:  (Total of 500 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_spaceclaim_dirmod:  (Total of 100 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_spaceclaim_faceteddata:  (Total of 100 licenses issued;  Total of 0 licenses in use)\n\nUsers of a_spaceclaim_gdt:  (Total of 500 licen",
+  "note": "INTERCONNECT launched and completed ONA solves; see short_16.json / short_64.json."
+}

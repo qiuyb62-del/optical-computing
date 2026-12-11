@@ -1,0 +1,27 @@
+{
+  "status": "partial_limit",
+  "blocks": {
+    "0,0": {
+      "row": 0,
+      "col": 0,
+      "file": "blocks\\block_r000_c000.npz",
+      "complete": true,
+      "update_seconds": 3.5982086998410523,
+      "solve_seconds": 105.20737949991599,
+      "relative_error": 5.3309061961995636e-15
+    }
+  },
+  "size": 16,
+  "started": "2026-12-11T11:30:54+0800",
+  "weights": "C:\\Users\\hfd\\Documents\\deepseek-harness\\default-workspace\\optical-computing-git\\progress\\10_qwen_vproj\\v_proj_layer0.npz",
+  "build": {
+    "seconds": 29.622652600053698,
+    "template_block": [
+      0,
+      0
+    ],
+    "mzi_total": 240
+  },
+  "finished": "2026-12-11T11:33:24+0800",
+  "peak_rss_mb": 740.43359375
+}

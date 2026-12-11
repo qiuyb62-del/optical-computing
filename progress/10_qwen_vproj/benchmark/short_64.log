@@ -1,0 +1,3 @@
+[10:38:10] start size=64 machine={'cpu': 'Intel64 Family 6 Model 142 Stepping 10, GenuineIntel', 'python': '3.13.0', 'numpy': '2.4.1', 'lumerical_version': 'MAJORRELEASE=2025R2\nMINORRELEASE=0\nBUILDNUMBER=4175\nNUPKGNUMBER=9\nNUPKGSRCHASH=9c174f227f2178d520b805f03688fb9334ac4d9c'}
+[10:38:10] compile done 0.157s scale=1
+[10:38:15] INTERCONNECT process created; redraw off

@@ -1,0 +1,17 @@
+{
+  "stage": "qwen_vproj_short_benchmark",
+  "size": 64,
+  "started": "2026-12-11T10:38:10+0800",
+  "finished": "2026-12-11T11:24:54+0800",
+  "status": "timeout",
+  "stage_reached": "build_svd",
+  "failure": "external timeout after 2804 s; add_svd had not returned, no port solve started",
+  "build_started": "2026-12-11T10:38:15+0800",
+  "build_elapsed_seconds": 2800,
+  "observed_peak_working_set_mb": 748,
+  "ports": [],
+  "port_timings": [],
+  "partial_matrix": null,
+  "log": "progress/10_qwen_vproj/benchmark/short_64.log",
+  "note": "64x64 has 4,032 MZI / 24,192 primitive elements. The build was stopped by the operator after 46m40s; no H column or per-port time exists. Do not treat an extrapolation as measured 64 data."
+}

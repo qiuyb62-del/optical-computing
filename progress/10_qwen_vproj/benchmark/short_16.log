@@ -1,0 +1,16 @@
+[10:36:30] start size=16 machine={'cpu': 'Intel64 Family 6 Model 142 Stepping 10, GenuineIntel', 'python': '3.13.0', 'numpy': '2.4.1', 'lumerical_version': 'MAJORRELEASE=2025R2\nMINORRELEASE=0\nBUILDNUMBER=4175\nNUPKGNUMBER=9\nNUPKGSRCHASH=9c174f227f2178d520b805f03688fb9334ac4d9c'}
+[10:36:30] compile done 0.008s scale=1
+[10:36:34] INTERCONNECT process created; redraw off
+[10:37:02] add_svd done 28.642s
+[10:37:02] ONA done 0.042s
+[10:37:02] build done 28.740s
+[10:37:08] port 0 solve start
+[10:37:14] port 0 done wall=5.279s solve=5.204s read=0.042s rel=4.228e-15
+[10:37:14] port 5 solve start
+[10:37:21] port 5 done wall=7.397s solve=6.458s read=0.072s rel=4.904e-15
+[10:37:21] port 10 solve start
+[10:37:29] port 10 done wall=8.014s solve=6.970s read=0.042s rel=4.138e-15
+[10:37:29] port 15 solve start
+[10:37:36] port 15 done wall=7.074s solve=6.086s read=0.053s rel=5.037e-15
+[10:37:47] reuse done update=4.571s verify_port=10 rel=4.421e-15
+[10:37:47] saved C:\Users\hfd\Documents\deepseek-harness\default-workspace\optical-computing-git\progress\10_qwen_vproj\benchmark\short_16.json
